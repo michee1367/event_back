@@ -181,12 +181,4 @@ def process_single_description(description: str) -> str:
     # Si la boucle se termine sans succès
     return "Échec total du traitement après réessais."
 
-# La fonction services_by_description doit maintenant retourner le résultat :
-def services_by_description(description: str) -> str :
-    return process_single_description(description)
-# Le reste du script (run_processing_job) reste le même
-# ...
-
-def services_by_description(descrition: str) -> str :
-    process_single_description(descrition)
     

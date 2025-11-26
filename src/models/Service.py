@@ -32,7 +32,7 @@ class Service(db.Model):
             wording = wording + "_" + self.type_service.getWording() + "_"
         if self.qualite_service and getattr(self.qualite_service, "getWording"):
             wording = wording + self.qualite_service.getWording() + "_"
-        wording = wording + self.id
+        wording = wording + str(self.id)
         return wording
 
     def __repr__(self):

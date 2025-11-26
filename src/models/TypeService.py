@@ -18,6 +18,7 @@ class TypeService(db.Model):
     nom = db.Column(db.String(120), nullable=False)
 
     services = db.relationship("Service", back_populates="type_service")
+    events = db.relationship("Event", back_populates="typeService")
     
     def getWording(self) :
         return self.nom

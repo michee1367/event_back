@@ -24,6 +24,9 @@ from services.picture import get_pic_url
 from tools.objects.PaginateReturn import PaginateReturn
 from tools.model import get_attr_by_path
 from tools.emums import get_enums_from_model
+from sqlalchemy.dialects.postgresql import ENUM as PgEnum
+from sqlalchemy import Enum
+from enums.EventStatus import EventStatus
 
 ZIP_IMPORT_TASK = "zip"
 EXCEL_IMPORT_TASK = "excel"
@@ -1117,7 +1120,13 @@ def record_to_dict(record, widthRel=False):
     
     for column in record.__table__.columns :
         if column.name in showables :
-            data[column.name] = getattr(record, column.name, None)
+            
+            if isinstance(column.type, (Enum, PgEnum)):
+                
+                data[column.name] = getattr(record, column.name, None).value
+            else :
+                data[column.name] = getattr(record, column.name, None)
+                
             continue
             
     for rel in rel_showables :

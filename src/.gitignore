@@ -3,3 +3,7 @@ data
 models_pictures
 models_docs
 flask_session
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
